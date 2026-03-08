@@ -37,7 +37,7 @@ const displayLevelWord =(words)=>{
         const card = document.createElement("div");
         card.innerHTML = `
          <div class="bg-white rounded-xl text-center space-y-4 py-10 px-5 shadow-sm">
-        <h2 class="font-bold text-3xl">${word.word?word : "শব্দ পাওয়া যায় নি"}</h2>
+        <h2 class="font-bold text-3xl">${word.word}</h2>
         <p>${word.pronunciation}</p>
         <p class="font-bangla font-semibold text-2xl">"
             ${word.meaning ? word.meaning : "অথ পাওয়া যায়নি"}"/${word.pronunciation ? word.pronunciation : "Pronounciation পাওয়া যায়নি "}
