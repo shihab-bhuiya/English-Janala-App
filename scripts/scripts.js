@@ -21,14 +21,26 @@ const displayLevelWord =(words)=>{
     console.log(words)
     const wordContainer = document.getElementById("word-container");
     wordContainer.innerHTML = '';
+
+    if(words.length === 0){
+     wordContainer.innerHTML = `<div class="col-span-full space-y-6 bg-sky-100">
+    <img src="./assets/alert-error.png" class="mx-auto"  alt="">
+
+        <p class="font-bangla text-center items-center text-gray-400">আপনি এখনো কোন Lesson Select করেন ন</p>
+        <h2 class="text-center text-2xl">একটি Lesson Select করুন।</h2>
+      </div>`;  
+
+     return;
+    }
+
     words.forEach(word => {
         const card = document.createElement("div");
         card.innerHTML = `
          <div class="bg-white rounded-xl text-center space-y-4 py-10 px-5 shadow-sm">
-        <h2 class="font-bold text-3xl">${word.word}</h2>
+        <h2 class="font-bold text-3xl">${word.word?word : "শব্দ পাওয়া যায় নি"}</h2>
         <p>${word.pronunciation}</p>
-        <p class="font-bangla font-semibold text-2xl">
-            ${word.meaning}
+        <p class="font-bangla font-semibold text-2xl">"
+            ${word.meaning ? word.meaning : "অথ পাওয়া যায়নি"}"/${word.pronunciation ? word.pronunciation : "Pronounciation পাওয়া যায়নি "}
         </p>
         <div class="flex justify-between items-center px-6 py-6">
           <button class="btn hover:bg-[#1A91FF90]"><i class="fa-solid fa-circle-info"></i></button>
